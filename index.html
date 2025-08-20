@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <title>Improve your English - Level System</title>
+    <style>
+        /* Futuristic Neon LED Design */
+        /* filepath: c:\Users\walte\Downloads\JUEGO-master1\JUEGO-master\style.css */
+        body {
+            font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(20, 30, 40, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 0 40px 10px #00ffe7, 0 0 0 2px #222 inset;
+            overflow: hidden;
+            border: 2px solid #00ffe7;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #0f2027 60%, #00ffe7 100%);
+            color: #00ffe7;
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+            border-bottom: 2px solid #00ffe7;
+            box-shadow: 0 0 30px #00ffe7 inset;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3.2em;
+            font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.4em;
+            color: #b2fff7;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        /* Menu Section */
+        .menu-section, .auth-section, .quiz-container, .results {
+            background: rgba(10, 20, 30, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #00ffe733, 0 0 0 2px #00ffe722 inset;
+            margin: 30px 0;
+            padding: 40px 30px;
+        }
+
+        .welcome-message {
+            font-size: 2.3em;
+            color: #00ffe7;
+            text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7;
+            margin-bottom: 30px;
+            font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+        }
+
+        .user-info {
+            background: linear-gradient(90deg, #00ffe7 0%, #0f2027 100%);
+            color: #222;
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 0 10px #00ffe7, 0 0 30px #00ffe744;
+            border: 1px solid #00ffe7;
+            display: inline-block;
+        }
+
+        .menu-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .menu-btn, .btn, .auth-btn {
+            font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+            padding: 22px 35px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(90deg, #0f2027 60%, #00ffe7 100%);
+            color: #00ffe7;
+            box-shadow: 0 0 20px #00ffe799, 0 0 5px #00ffe7 inset;
+            text-shadow: 0 0 8px #00ffe7;
+            margin-bottom: 0;
+            transition: 
+                background 0.3s, 
+                color 0.3s, 
+                box-shadow 0.3s, 
+                transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn.register, .auth-btn.back-btn {
+            background: linear-gradient(90deg, #0f2027 60%, #ff00cc 100%);
+            color: #ff00cc;
+            box-shadow: 0 0 20px #ff00cc99, 0 0 5px #ff00cc inset;
+            text-shadow: 0 0 8px #ff00cc;
+        }
+
+        .menu-btn.logout {
+            background: linear-gradient(90deg, #0f2027 60%, #ff1744 100%);
+            color: #ff1744;
+            box-shadow: 0 0 20px #ff174499, 0 0 5px #ff1744 inset;
+            text-shadow: 0 0 8px #ff1744;
+        }
+
+        .menu-btn:hover, .btn:hover, .auth-btn:hover {
+            background: linear-gradient(90deg, #00ffe7 0%, #0f2027 100%);
+            color: #222;
+            box-shadow: 0 0 40px #00ffe7cc, 0 0 10px #00ffe7 inset;
+            transform: scale(1.04) translateY(-3px);
+        }
+
+        .menu-btn.register:hover, .auth-btn.back-btn:hover {
+            background: linear-gradient(90deg, #ff00cc 0%, #0f2027 100%);
+            color: #fff;
+            box-shadow: 0 0 40px #ff00cccc, 0 0 10px #ff00cc inset;
+        }
+
+        .menu-btn.logout:hover {
+            background: linear-gradient(90deg, #ff1744 0%, #0f2027 100%);
+            color: #fff;
+            box-shadow: 0 0 40px #ff1744cc, 0 0 10px #ff1744 inset;
+        }
+
+        /* Level System Styles */
+        .level-indicator {
+            background: rgba(0,255,231,0.08);
+            color: #00ffe7;
+            padding: 18px 30px;
+            border-radius: 20px;
+            margin: 20px auto 0 auto;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 20px #00ffe755;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 1.5px solid #00ffe7;
+        }
+
+        .level-requirements {
+            margin-top: 12px;
+            font-size: 1em;
+            color: #b2fff7;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .level-progress {
+            background: #222;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px #00ffe744;
+        }
+
+        .level-progress-fill {
+            background: linear-gradient(90deg, #00ffe7, #ff00cc, #ffd700);
+            height: 100%;
+            transition: width 0.5s;
+            border-radius: 5px;
+            box-shadow: 0 0 20px #00ffe7cc;
+        }
+
+        .level-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 15px 0 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            padding: 10px 25px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            background: #111;
+            color: #00ffe7;
+            border: 2px solid #00ffe7;
+            box-shadow: 0 0 10px #00ffe7, 0 0 30px #00ffe733;
+            transition: all 0.3s;
+            position: relative;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .level-badge.basic { border-color: #00ffe7; }
+        .level-badge.intermediate { border-color: #ff00cc; color: #ff00cc; box-shadow: 0 0 10px #ff00cc; }
+        .level-badge.advanced { border-color: #ffd700; color: #ffd700; box-shadow: 0 0 10px #ffd700; }
+
+        .level-badge.active {
+            transform: scale(1.13);
+            box-shadow: 0 0 30px #00ffe7cc, 0 0 10px #00ffe7 inset;
+            background: #222;
+            color: #fff;
+        }
+
+        .level-badge.completed {
+            background: #00ff88;
+            color: #fff;
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88cc;
+        }
+
+        .level-badge.locked {
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        .level-badge::after {
+            content: '';
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .level-badge.completed::after {
+            content: '✓';
+            background: #00ff88;
+            color: #fff;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .level-badge.locked::after {
+            content: '🔒';
+            background: #222;
+            color: #00ffe7;
+            box-shadow: 0 0 10px #00ffe7;
+        }
+
+        /* Quiz Styles */
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: #222;
+            border-radius: 7px;
+            margin-bottom: 35px;
+            overflow: hidden;
+            box-shadow: 0 0 10px #00ffe744;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffe7, #ff00cc, #ffd700);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 0 20px #00ffe7cc;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,255,231,0.2), transparent);
+            animation: progress-shimmer 2s infinite;
+        }
+
+        @keyframes progress-shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-card {
+            background: rgba(20, 30, 40, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 6px solid #00ffe7;
+            box-shadow: 0 0 30px #00ffe733, 0 0 0 2px #00ffe722 inset;
+            position: relative;
+        }
+
+        .question-card::before {
+            content: '?';
+            position: absolute;
+            top: -18px;
+            right: 30px;
+            background: linear-gradient(135deg, #00ffe7, #ff00cc);
+            color: #fff;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7em;
+            font-weight: bold;
+            box-shadow: 0 0 20px #00ffe7cc;
+        }
+
+        .question {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            color: #00ffe7;
+            font-weight: 600;
+            line-height: 1.4;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .options {
+            display: grid;
+            gap: 20px;
+        }
+
+        .option {
+            background: #111;
+            border: 2.5px solid #00ffe7;
+            border-radius: 15px;
+            padding: 20px 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            font-size: 1.2em;
+            font-weight: 500;
+            color: #00ffe7;
+            box-shadow: 0 0 10px #00ffe744;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .option:hover {
+            border-color: #ff00cc;
+            background: #222;
+            color: #ff00cc;
+            box-shadow: 0 0 20px #ff00cc99;
+            transform: scale(1.03);
+        }
+
+        .option.selected {
+            border-color: #ffd700;
+            background: #ffd70022;
+            color: #ffd700;
+            box-shadow: 0 0 20px #ffd70099;
+            transform: scale(1.05);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00ffe7 0%, #0f2027 100%);
+            color: #00ffe7;
+            box-shadow: 0 0 20px #00ffe799, 0 0 5px #00ffe7 inset;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #ff00cc 0%, #0f2027 100%);
+            color: #ff00cc;
+            box-shadow: 0 0 20px #ff00cc99, 0 0 5px #ff00cc inset;
+            text-shadow: 0 0 8px #ff00cc;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .question-counter {
+            background: linear-gradient(90deg, #00ffe7 0%, #0f2027 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+            box-shadow: 0 0 10px #00ffe7, 0 0 30px #00ffe744;
+            border: 1.5px solid #00ffe7;
+        }
+
+        .current-score {
+            background: linear-gradient(90deg, #ffd700 0%, #0f2027 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-left: 20px;
+            box-shadow: 0 0 10px #ffd700, 0 0 30px #ffd70044;
+            border: 1.5px solid #ffd700;
+        }
+
+        /* Timer Styles */
+        .timer-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .timer {
+            background: linear-gradient(90deg, #ff00cc 0%, #0f2027 100%);
+            color: #ff00cc;
+            padding: 25px 40px;
+            border-radius: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            box-shadow: 0 0 20px #ff00cc99, 0 0 5px #ff00cc inset;
+            display: inline-block;
+            min-width: 150px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 8px #ff00cc;
+            border: 2px solid #ff00cc;
+        }
+
+        .timer.warning {
+            animation: warning-pulse 1s infinite;
+            background: linear-gradient(90deg, #ffd700 0%, #0f2027 100%);
+            color: #ffd700;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px #ffd70099, 0 0 5px #ffd700 inset;
+            text-shadow: 0 0 8px #ffd700;
+        }
+
+        @keyframes warning-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        .time-attack-info {
+            background: linear-gradient(90deg, #00ffe7 0%, #0f2027 100%);
+            border: 2px solid #00ffe7;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 0 10px #00ffe7, 0 0 30px #00ffe744;
+            color: #222;
+        }
+
+        .time-attack-info h3 {
+            color: #00ffe7;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .time-attack-info p {
+            color: #222;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        /* Auth Forms Styles */
+        .auth-form {
+            max-width: 450px;
+            margin: 0 auto;
+            background: rgba(20, 30, 40, 0.98);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 0 30px #00ffe733, 0 0 0 2px #00ffe722 inset;
+            border: 1.5px solid #00ffe7;
+        }
+
+        .auth-title {
+            font-size: 2.5em;
+            color: #00ffe7;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            color: #00ffe7;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: block;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #00ffe7;
+            border-radius: 12px;
+            font-size: 1.1em;
+            background: #111;
+            color: #00ffe7;
+            margin-bottom: 10px;
+            transition: border 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px #00ffe722;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff00cc;
+            box-shadow: 0 0 15px #ff00cc99;
+            background: #222;
+            color: #ff00cc;
+        }
+
+        .error-message {
+            background: linear-gradient(90deg, #ff1744 0%, #0f2027 100%);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 0 10px #ff174499;
+            border: 1.5px solid #ff1744;
+        }
+
+        .success-message {
+            background: linear-gradient(90deg, #00ff88 0%, #0f2027 100%);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 0 10px #00ff8899;
+            border: 1.5px solid #00ff88;
+        }
+
+        /* Level Failed Modal */
+        .level-failed-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 40px #ff1744cc;
+            border: 2px solid #ff1744;
+        }
+
+        .modal-content h2 {
+            color: #ff1744;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            text-shadow: 0 0 10px #ff1744;
+        }
+
+        .modal-content p {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            line-height: 1.5;
+        }
+
+        /* Results Styles */
+        .results {
+            text-align: center;
+            padding: 60px;
+            background: rgba(10, 20, 30, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #00ffe733, 0 0 0 2px #00ffe722 inset;
+        }
+
+        .results h2 {
+            font-size: 3em;
+            color: #00ffe7;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7;
+        }
+
+        .results .score {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00ffe7, #ff00cc, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px #00ffe799;
+        }
+
+        .results .message {
+            font-size: 1.5em;
+            color: #b2fff7;
+            margin-bottom: 40px;
+            font-weight: 500;
+            line-height: 1.4;
+            text-shadow: 0 0 8px #00ffe7;
+        }
+
+        .winner-message {
+            background: linear-gradient(90deg, #00ff88 0%, #0f2027 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 0 20px #00ff88cc;
+            font-size: 1.3em;
+            text-shadow: 0 0 8px #00ff88;
+            animation: celebration 2s ease-in-out;
+        }
+
+        .loser-message {
+            background: linear-gradient(90deg, #ff1744 0%, #0f2027 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 0 20px #ff1744cc;
+            font-size: 1.2em;
+            text-shadow: 0 0 8px #ff1744;
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+            75% { transform: scale(1.05); }
+        }
+
+        .results-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .level-up-notification {
+            background: linear-gradient(90deg, #00ff88 0%, #0f2027 100%);
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 0 20px #00ff88cc;
+            animation: levelUp 1.5s ease-in-out;
+            text-shadow: 0 0 8px #00ff88;
+        }
+
+        @keyframes levelUp {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(-90deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .hidden { display: none; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container { margin: 10px; }
+            .quiz-container, .menu-section, .auth-section, .results { padding: 20px 10px; }
+            .header h1 { font-size: 2em; }
+            .question { font-size: 1.1em; }
+            .menu-buttons { grid-template-columns: 1fr; }
+            .results .score { font-size: 2.5em; }
+            .level-badges { gap: 10px; }
+            .level-badge { padding: 8px 12px; font-size: 0.9em; }
+            .current-score { margin-left: 0; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 English Master Challenge</h1>
+            <p>Master English through 3 progressive levels!</p>
+        </div>
+
+        <!-- Menu Section -->
+        <div id="menu-section" class="menu-section">
+            <div class="welcome-message" id="welcome-text">Welcome to English Master!</div>
+            <div id="user-info" class="user-info hidden">
+                Logged in as: <span id="current-user"></span>
+            </div>
+            <div class="menu-buttons">
+                <button id="play-btn" class="menu-btn">🎮 Start Challenge</button>
+                <button id="register-btn" class="menu-btn register">📝 Create Account</button>
+                <button id="login-btn" class="menu-btn">🔑 Login</button>
+                <button id="logout-btn" class="menu-btn logout hidden">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Game Mode Selection -->
+        <div id="gamemode-section" class="menu-section hidden">
+            <div class="welcome-message">Choose Your Challenge</div>
+            <div class="menu-buttons">
+                <button id="level-mode-btn" class="menu-btn">🏆 Level Challenge</button>
+                <button id="timeattack-mode-btn" class="menu-btn register">⏱️ Speed Challenge</button>
+                <button id="back-to-main-menu" class="menu-btn logout">← Back to Menu</button>
+            </div>
+            <div style="margin-top: 40px; text-align: left; color: #7f8c8d; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1em;">
+                <p style="margin-bottom: 20px; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><strong>🏆 Level Challenge:</strong> Progressive difficulty system with minimum score requirements to advance:</p>
+                <ul style="padding: 20px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); line-height: 1.8; margin-bottom: 20px;">
+                    <li><strong>Basic Level:</strong> Answer 10 questions, need 7+ correct to advance</li>
+                    <li><strong>Intermediate Level:</strong> Answer 20 questions, need 15+ correct to advance</li>
+                    <li><strong>Advanced Level:</strong> Answer 20 questions, need total 40+ correct to win!</li>
+                </ul>
+                <p style="padding: 20px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);"><strong>⏱️ Speed Challenge:</strong> Answer as many questions as possible in 60 seconds!</p>
+            </div>
+        </div>
+
+        <!-- Register Section -->
+        <div id="register-section" class="auth-section hidden">
+            <div class="auth-form">
+                <h2 class="auth-title">📝 Create Account</h2>
+                <div id="register-message"></div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-username">Username:</label>
+                        <input type="text" id="reg-username" required minlength="3" placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password:</label>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="Create a secure password">
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                    <button type="button" id="back-to-menu" class="auth-btn back-btn">Back to Menu</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div id="login-section" class="auth-section hidden">
+            <div class="auth-form">
+                <h2 class="auth-title">🔑 Welcome Back</h2>
+                <div id="login-message"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username:</label>
+                        <input type="text" id="login-username" required placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password:</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                    <button type="button" id="back-to-menu-login" class="auth-btn back-btn">Back to Menu</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div id="category-section" class="menu-section hidden">
+            <div class="welcome-message">Choose Your Topic</div>
+            <div class="menu-buttons">
+                <button id="general-category-btn" class="menu-btn">🌟 Mixed Topics</button>
+                <button id="sports-category-btn" class="menu-btn">⚽ Sports</button>
+                <button id="history-category-btn" class="menu-btn">📚 History</button>
+                <button id="science-category-btn" class="menu-btn">🔬 Science</button>
+                <button id="random-category-btn" class="menu-btn register">🎲 Surprise Me!</button>
+                <button id="back-to-gamemode" class="menu-btn logout">← Back to Modes</button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="quiz-container hidden">
+            <div id="level-indicator" class="level-indicator hidden">
+                <div class="level-badges">
+                    <div class="level-badge basic" id="basic-badge">🥉 Basic</div>
+                    <div class="level-badge intermediate" id="intermediate-badge">🥈 Intermediate</div>
+                    <div class="level-badge advanced" id="advanced-badge">🥇 Advanced</div>
+                </div>
+                <div class="level-progress">
+                    <div class="level-progress-fill" id="level-progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="level-requirements" id="level-requirements">
+                    Basic Level: Need 7 out of 10 correct to advance
+                </div>
+            </div>
+
+            <div id="timer-container" class="timer-container hidden">
+                <div class="time-attack-info">
+                    <h3>⏱️ Speed Challenge</h3>
+                    <p>Answer as many questions as you can!</p>
+                </div>
+                <div id="timer" class="timer">60</div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question" id="question-text">Loading question...</div>
+                <div class="options" id="options-container"></div>
+            </div>
+            
+            <div class="controls">
+                <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                    <div class="question-counter" id="question-counter">Question 1 of 10</div>
+                    <div class="current-score" id="current-score">Score: 0</div>
+                </div>
+                <div class="control-buttons">
+                    <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
+                    <button id="next-btn" class="btn btn-primary" disabled>Next →</button>
+                    <button id="submit-btn" class="btn btn-primary" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Failed Modal -->
+        <div id="level-failed-modal" class="level-failed-modal hidden">
+            <div class="modal-content">
+                <h2>❌ Level Failed</h2>
+                <p id="fail-message">You need to score higher to advance to the next level!</p>
+                <button id="retry-level-btn" class="btn btn-primary">Try Again</button>
+                <button id="back-to-menu-fail" class="btn btn-secondary">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="results hidden">
+            <h2>Quiz Complete!</h2>
+            <div id="level-up-notification" class="level-up-notification hidden">
+                🎉 Level Up! You've advanced to the next level!
+            </div>
+            <div class="score" id="final-score">0/10</div>
+            <div class="message" id="results-message">Great job!</div>
+            <div id="winner-loser-message"></div>
+            <div class="results-buttons">
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                <button id="menu-btn-results" class="btn btn-secondary">Main Menu</button>
+            </div>
+        </div>
+
+       
+        <audio id="click-sound" src="click.mp3" preload="auto"></audio>
+        <audio id="applause-sound" src="applause.mp3" preload="auto"></audio>
+        <audio id="gameover-sound" src="gameover.mp3" preload="auto"></audio>
+        <!--AUDIO DE START-->
+        <audio id="win-sound" src="win.mp3" preload="auto"></audio>
+    </div>
+
+    <script>
+        const clickSound = document.getElementById('click-sound');
+const applauseSound = document.getElementById('applause-sound');
+
+// Reproduce sonido al presionar cualquier botón
+document.addEventListener('DOMContentLoaded', function() {
+    document.body.addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON') {
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
+    });
+});
+
+
+
+
+        // Game state variables
+        let currentUser = null;
+        let currentLevel = 'basic';
+        let currentQuestion = 0;
+        let questions = [];
+        let userAnswers = [];
+        let gameMode = null; // 'level' or 'timeattack'
+        let timeLeft = 60;
+        let timerInterval = null;
+        let questionsAnswered = 0;
+        let currentScore = 0;
+        let levelScores = { basic: 0, intermediate: 0, advanced: 0 };
+
+        // User data storage (in-memory for this demo)
+        let users = {};
+
+        // Level requirements
+        const levelRequirements = {
+            basic: { questions: 10, minScore: 7, description: "Need 7 out of 10 correct to advance" },
+            intermediate: { questions: 20, minScore: 15, description: "Need 15 out of 20 correct to advance" },
+            advanced: { questions: 20, minScore: 40, description: "Need 40 total correct to win!" }
+        };
+
+        // Sample questions database
+        const questionDatabase = {
+            basic: [
+                {
+                    question: "What is the plural form of 'child'?",
+                    options: ["childs", "children", "childes", "child"],
+                    correct: 1
+                },
+                {
+                    question: "Which word means 'very big'?",
+                    options: ["small", "tiny", "huge", "little"],
+                    correct: 2
+                },
+                {
+                    question: "What is the past tense of 'go'?",
+                    options: ["goed", "went", "gone", "going"],
+                    correct: 1
+                },
+                {
+                    question: "Which article goes before 'apple'?",
+                    options: ["a", "an", "the", "no article"],
+                    correct: 1
+                },
+                {
+                    question: "What does 'hello' mean?",
+                    options: ["goodbye", "greeting", "thank you", "please"],
+                    correct: 1
+                },
+                {
+                    question: "What is the opposite of 'hot'?",
+                    options: ["warm", "cool", "cold", "nice"],
+                    correct: 2
+                },
+                {
+                    question: "Which is correct?",
+                    options: ["I am happy", "I are happy", "I is happy", "I be happy"],
+                    correct: 0
+                },
+                {
+                    question: "What color do you get when you mix red and yellow?",
+                    options: ["purple", "orange", "green", "blue"],
+                    correct: 1
+                }
+            ],
+            intermediate: [
+                {
+                    question: "Which sentence is correct?",
+                    options: [
+                        "I have been working here since 2020",
+                        "I am working here since 2020", 
+                        "I work here since 2020",
+                        "I worked here since 2020"
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "What is the meaning of 'break a leg'?",
+                    options: ["hurt yourself", "good luck", "run fast", "sit down"],
+                    correct: 1
+                },
+                {
+                    question: "Which preposition is correct: 'I'm interested ___ music'?",
+                    options: ["on", "at", "in", "for"],
+                    correct: 2
+                },
+                {
+                    question: "What's the comparative form of 'good'?",
+                    options: ["gooder", "more good", "better", "best"],
+                    correct: 2
+                },
+                {
+                    question: "Which modal verb expresses obligation?",
+                    options: ["can", "might", "must", "could"],
+                    correct: 2
+                },
+                {
+                    question: "What does 'piece of cake' mean?",
+                    options: ["delicious dessert", "very easy", "birthday party", "cooking recipe"],
+                    correct: 1
+                },
+                {
+                    question: "Which is the correct past perfect form?",
+                    options: ["I have went", "I had gone", "I have gone", "I had went"],
+                    correct: 1
+                },
+                {
+                    question: "What's the meaning of 'rain cats and dogs'?",
+                    options: ["animals falling", "rain heavily", "pet store", "zoo day"],
+                    correct: 1
+                }
+            ],
+            advanced: [
+                {
+                    question: "Which sentence uses subjunctive mood correctly?",
+                    options: [
+                        "If I was rich, I would travel",
+                        "If I were rich, I would travel",
+                        "If I am rich, I would travel",
+                        "If I will be rich, I would travel"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "What does 'ubiquitous' mean?",
+                    options: ["rare", "everywhere", "ancient", "mysterious"],
+                    correct: 1
+                },
+                {
+                    question: "Which is an example of metonymy?",
+                    options: [
+                        "The pen is mightier than the sword",
+                        "Time flies",
+                        "It's raining cats and dogs",
+                        "The White House announced"
+                    ],
+                    correct: 3
+                },
+                {
+                    question: "What's the difference between 'affect' and 'effect'?",
+                    options: [
+                        "No difference",
+                        "Affect is a noun, effect is a verb",
+                        "Affect is a verb, effect is a noun",
+                        "They mean opposite things"
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "Which sentence shows correct parallel structure?",
+                    options: [
+                        "I like hiking, swimming, and to read",
+                        "I like hiking, swimming, and reading",
+                        "I like to hike, swim, and reading",
+                        "I like hike, swimming, and to read"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "What does 'serendipity' mean?",
+                    options: ["planned discovery", "happy accident", "careful planning", "scientific method"],
+                    correct: 1
+                },
+                {
+                    question: "Which is correct?",
+                    options: [
+                        "Neither of them are coming",
+                        "Neither of them is coming",
+                        "Neither of them were coming",
+                        "Neither of them have coming"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "What's an oxymoron?",
+                    options: ["contradictory terms together", "very smart person", "type of chemical", "Greek philosopher"],
+                    correct: 0
+                }
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            const startSound = document.getElementById('start-sound');
+    if (startSound) {
+        startSound.currentTime = 0;
+        startSound.play();
+    }
+    initializeEventListeners();
+    showMainMenu();
+});
+
+        let startPlayed = false;
+document.addEventListener('click', function playStartSoundOnce() {
+    if (!startPlayed) {
+        const startSound = document.getElementById('start-sound');
+        if (startSound) {
+            startSound.currentTime = 0;
+            startSound.play();
+        }
+        startPlayed = true;
+    }
+}, { once: true });
+
+        function initializeEventListeners() {
+            // Menu buttons
+            document.getElementById('play-btn').addEventListener('click', showGameModeSelection);
+            document.getElementById('register-btn').addEventListener('click', showRegisterForm);
+            document.getElementById('login-btn').addEventListener('click', showLoginForm);
+            document.getElementById('logout-btn').addEventListener('click', logout);
+
+            // Game mode buttons
+            document.getElementById('level-mode-btn').addEventListener('click', () => selectGameMode('level'));
+            document.getElementById('timeattack-mode-btn').addEventListener('click', () => selectGameMode('timeattack'));
+            document.getElementById('back-to-main-menu').addEventListener('click', showMainMenu);
+
+            // Category buttons
+            document.getElementById('general-category-btn').addEventListener('click', () => startQuiz('general'));
+            document.getElementById('sports-category-btn').addEventListener('click', () => startQuiz('sports'));
+            document.getElementById('history-category-btn').addEventListener('click', () => startQuiz('history'));
+            document.getElementById('science-category-btn').addEventListener('click', () => startQuiz('science'));
+            document.getElementById('random-category-btn').addEventListener('click', () => startQuiz('random'));
+            document.getElementById('back-to-gamemode').addEventListener('click', showGameModeSelection);
+
+            // Auth form buttons
+            document.getElementById('back-to-menu').addEventListener('click', showMainMenu);
+            document.getElementById('back-to-menu-login').addEventListener('click', showMainMenu);
+
+            // Quiz control buttons
+            document.getElementById('prev-btn').addEventListener('click', previousQuestion);
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('submit-btn').addEventListener('click', submitQuiz);
+
+            // Results buttons
+            document.getElementById('play-again-btn').addEventListener('click', showGameModeSelection);
+            document.getElementById('menu-btn-results').addEventListener('click', showMainMenu);
+
+            // Modal buttons
+            document.getElementById('retry-level-btn').addEventListener('click', retryCurrentLevel);
+            document.getElementById('back-to-menu-fail').addEventListener('click', () => {
+                hideModal();
+                showMainMenu();
+            });
+
+            // Form submissions
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+        }
+
+        function showMainMenu() {
+            hideAllSections();
+            hideModal();
+            document.getElementById('menu-section').classList.remove('hidden');
+            
+            if (currentUser) {
+                document.getElementById('user-info').classList.remove('hidden');
+                document.getElementById('current-user').textContent = currentUser;
+                document.getElementById('logout-btn').classList.remove('hidden');
+                document.getElementById('register-btn').classList.add('hidden');
+                document.getElementById('login-btn').classList.add('hidden');
+            } else {
+                document.getElementById('user-info').classList.add('hidden');
+                document.getElementById('logout-btn').classList.add('hidden');
+                document.getElementById('register-btn').classList.remove('hidden');
+                document.getElementById('login-btn').classList.remove('hidden');
+            }
+        }
+
+        function showGameModeSelection() {
+            hideAllSections();
+            hideModal();
+            document.getElementById('gamemode-section').classList.remove('hidden');
+        }
+
+        function showRegisterForm() {
+            hideAllSections();
+            document.getElementById('register-section').classList.remove('hidden');
+            document.getElementById('register-message').innerHTML = '';
+        }
+
+        function showLoginForm() {
+            hideAllSections();
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('login-message').innerHTML = '';
+        }
+
+        function selectGameMode(mode) {
+            gameMode = mode;
+            hideAllSections();
+            document.getElementById('category-section').classList.remove('hidden');
+        }
+
+        function hideAllSections() {
+            const sections = [
+                'menu-section', 'gamemode-section', 'register-section', 
+                'login-section', 'category-section', 'quiz-section', 'results-section'
+            ];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+        }
+
+        function hideModal() {
+            document.getElementById('level-failed-modal').classList.add('hidden');
+        }
+
+        function showModal() {
+            document.getElementById('level-failed-modal').classList.remove('hidden');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const messageDiv = document.getElementById('register-message');
+
+            if (users[username]) {
+                messageDiv.innerHTML = '<div class="error-message">Username already exists!</div>';
+                return;
+            }
+
+            if (username.length < 3) {
+                messageDiv.innerHTML = '<div class="error-message">Username must be at least 3 characters!</div>';
+                return;
+            }
+
+            if (password.length < 4) {
+                messageDiv.innerHTML = '<div class="error-message">Password must be at least 4 characters!</div>';
+                return;
+            }
+
+            users[username] = {
+                password: password,
+                level: 'basic',
+                progress: 0,
+                scores: []
+            };
+
+            messageDiv.innerHTML = '<div class="success-message">Account created successfully! You can now login.</div>';
+            
+            setTimeout(() => {
+                showLoginForm();
+            }, 1500);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const messageDiv = document.getElementById('login-message');
+
+            if (!users[username] || users[username].password !== password) {
+                messageDiv.innerHTML = '<div class="error-message">Invalid username or password!</div>';
+                return;
+            }
+
+            currentUser = username;
+            messageDiv.innerHTML = '<div class="success-message">Login successful!</div>';
+            
+            setTimeout(() => {
+                showMainMenu();
+            }, 1000);
+        }
+
+        function logout() {
+            currentUser = null;
+            showMainMenu();
+        }
+
+        function startQuiz(category = 'general') {
+            hideAllSections();
+            document.getElementById('quiz-section').classList.remove('hidden');
+            
+            currentQuestion = 0;
+            userAnswers = [];
+            questionsAnswered = 0;
+            currentScore = 0;
+            levelScores = { basic: 0, intermediate: 0, advanced: 0 };
+            
+            if (gameMode === 'level') {
+                setupLevelMode();
+            } else {
+                setupTimeAttackMode();
+            }
+            
+            generateQuestions(category);
+            displayQuestion();
+        }
+
+        function setupLevelMode() {
+            document.getElementById('level-indicator').classList.remove('hidden');
+            document.getElementById('timer-container').classList.add('hidden');
+            updateLevelIndicator();
+        }
+
+        function setupTimeAttackMode() {
+            document.getElementById('level-indicator').classList.add('hidden');
+            document.getElementById('timer-container').classList.remove('hidden');
+            timeLeft = 60;
+            startTimer();
+        }
+
+        function generateQuestions(category) {
+            questions = [];
+            
+            if (gameMode === 'level') {
+                // Level mode: 10 basic, 20 intermediate, 20 advanced
+                questions = [
+                    ...getRandomQuestions(questionDatabase.basic, 10),
+                    ...getRandomQuestions(questionDatabase.intermediate, 20),
+                    ...getRandomQuestions(questionDatabase.advanced, 20)
+                ];
+            } else {
+                // Time attack: mix of all levels
+                const allQuestions = [
+                    ...questionDatabase.basic,
+                    ...questionDatabase.intermediate,
+                    ...questionDatabase.advanced
+                ];
+                questions = shuffleArray([...allQuestions]);
+            }
+        }
+
+        function getRandomQuestions(questionArray, count) {
+            const shuffled = shuffleArray([...questionArray]);
+            const repeated = [];
+            
+            for (let i = 0; i < count; i++) {
+                repeated.push(shuffled[i % shuffled.length]);
+            }
+            
+            return repeated;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function displayQuestion() {
+            if (currentQuestion >= questions.length && gameMode === 'level') {
+                endQuiz();
+                return;
+            }
+            
+            if (gameMode === 'timeattack' && currentQuestion >= questions.length) {
+                currentQuestion = 0; // Loop back to beginning
+            }
+            
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `<span>${option}</span>`;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateQuestionCounter();
+            updateProgressBar();
+            updateNavigationButtons();
+            updateScoreDisplay();
+            
+            // Clear previous selection
+            const selectedOption = document.querySelector('.option.selected');
+            if (selectedOption) {
+                selectedOption.classList.remove('selected');
+            }
+            
+            // Restore previous selection if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                const options = document.querySelectorAll('.option');
+                options[userAnswers[currentQuestion]].classList.add('selected');
+            }
+        }
+
+        function selectOption(index) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.querySelectorAll('.option')[index].classList.add('selected');
+            
+            userAnswers[currentQuestion] = index;
+            
+            if (gameMode === 'timeattack') {
+                questionsAnswered++;
+                if (index === questions[currentQuestion].correct) {
+                    currentScore++;
+                }
+                updateScoreDisplay();
+                setTimeout(() => {
+                    nextQuestion();
+                }, 500);
+            } else {
+                updateNavigationButtons();
+            }
+        }
+
+        function updateQuestionCounter() {
+            const counter = document.getElementById('question-counter');
+            if (gameMode === 'level') {
+                counter.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            } else {
+                counter.textContent = `Questions Answered: ${questionsAnswered}`;
+            }
+        }
+
+        function updateScoreDisplay() {
+            if (gameMode === 'level') {
+                // Calculate current score based on answered questions
+                let score = 0;
+                for (let i = 0; i <= currentQuestion; i++) {
+                    if (userAnswers[i] !== undefined && userAnswers[i] === questions[i].correct) {
+                        score++;
+                    }
+                }
+                currentScore = score;
+                document.getElementById('current-score').textContent = `Score: ${currentScore}`;
+            } else {
+                document.getElementById('current-score').textContent = `Score: ${currentScore}`;
+            }
+        }
+
+        function updateProgressBar() {
+            const progressFill = document.getElementById('progress-fill');
+            if (gameMode === 'level') {
+                const progress = ((currentQuestion + 1) / questions.length) * 100;
+                progressFill.style.width = `${progress}%`;
+            } else {
+                const progress = ((60 - timeLeft) / 60) * 100;
+                progressFill.style.width = `${progress}%`;
+            }
+        }
+
+        function updateLevelIndicator() {
+            const badges = document.querySelectorAll('.level-badge');
+            badges.forEach(badge => badge.classList.remove('active'));
+            
+            let levelText = '';
+            
+            if (currentQuestion < 10) {
+                document.getElementById('basic-badge').classList.add('active');
+                currentLevel = 'basic';
+                levelText = levelRequirements.basic.description;
+            } else if (currentQuestion < 30) {
+                document.getElementById('intermediate-badge').classList.add('active');
+                currentLevel = 'intermediate';
+                levelText = levelRequirements.intermediate.description;
+            } else {
+                document.getElementById('advanced-badge').classList.add('active');
+                currentLevel = 'advanced';
+                levelText = levelRequirements.advanced.description;
+            }
+            
+            document.getElementById('level-requirements').textContent = levelText;
+            
+            // Update progress within current level
+            const levelProgress = document.getElementById('level-progress-fill');
+            let progress = 0;
+            
+            if (currentQuestion < 10) {
+                progress = (currentQuestion / 10) * 100;
+            } else if (currentQuestion < 30) {
+                progress = ((currentQuestion - 10) / 20) * 100;
+            } else {
+                progress = ((currentQuestion - 30) / 20) * 100;
+            }
+            
+            levelProgress.style.width = `${progress}%`;
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            if (gameMode === 'level') {
+                prevBtn.disabled = currentQuestion === 0;
+                
+                if (currentQuestion === questions.length - 1) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                    nextBtn.disabled = userAnswers[currentQuestion] === undefined;
+                }
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                if (gameMode === 'level') {
+                    updateLevelIndicator();
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (gameMode === 'level') {
+                // Check level progression requirements
+                if (currentQuestion === 9) { // End of basic level
+                    if (currentScore < levelRequirements.basic.minScore) {
+                        showLevelFailModal('basic', currentScore, levelRequirements.basic.minScore);
+                        return;
+                    }
+                } else if (currentQuestion === 29) { // End of intermediate level
+                    if (currentScore < (levelRequirements.basic.minScore + levelRequirements.intermediate.minScore)) {
+                        showLevelFailModal('intermediate', currentScore, levelRequirements.basic.minScore + levelRequirements.intermediate.minScore);
+                        return;
+                    }
+                }
+            }
+            
+            if (gameMode === 'timeattack' || currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                if (gameMode === 'timeattack' && currentQuestion >= questions.length) {
+                    currentQuestion = 0;
+                }
+                displayQuestion();
+                if (gameMode === 'level') {
+                    updateLevelIndicator();
+                }
+            }
+        }
+
+        function showLevelFailModal(level, score, required) {
+            // Detener voz asistente
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            // Sonido de game over
+            const gameoverSound = document.getElementById('gameover-sound');
+            if (gameoverSound) {
+                gameoverSound.currentTime = 0;
+                gameoverSound.play();
+            }
+
+            const modal = document.getElementById('level-failed-modal');
+            const failMessage = document.getElementById('fail-message');
+            
+            let levelName = level.charAt(0).toUpperCase() + level.slice(1);
+            failMessage.innerHTML = `
+                You scored ${score} but need ${required} correct answers to advance past ${levelName} level.<br>
+                <strong>Keep practicing and try again!</strong>
+            `;
+            
+            showModal();
+        }
+
+        function retryCurrentLevel() {
+            hideModal();
+            // Reset to start of current level
+            if (currentQuestion < 10) {
+                currentQuestion = 0;
+            } else if (currentQuestion < 30) {
+                currentQuestion = 10;
+            } else {
+                currentQuestion = 30;
+            }
+            
+            // Clear answers from current level onwards
+            for (let i = currentQuestion; i < questions.length; i++) {
+                userAnswers[i] = undefined;
+            }
+            
+            displayQuestion();
+            updateLevelIndicator();
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                if (timeLeft <= 10) {
+                    timerElement.classList.add('warning');
+                }
+                
+                if (timeLeft <= 0) {
+                    endQuiz();
+                }
+                
+                updateProgressBar();
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            if (gameMode === 'level') {
+                // Final check for advanced level
+                if (currentScore < levelRequirements.advanced.minScore) {
+                    showLevelFailModal('advanced', currentScore, levelRequirements.advanced.minScore);
+                    return;
+                }
+            }
+            endQuiz();
+        }
+
+        function endQuiz() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            hideAllSections();
+            document.getElementById('results-section').classList.remove('hidden');
+            
+            calculateAndDisplayResults();
+        }
+
+        function calculateAndDisplayResults() {
+            let correctAnswers = 0;
+            
+            if (gameMode === 'level') {
+                for (let i = 0; i < questions.length; i++) {
+                    if (userAnswers[i] === questions[i].correct) {
+                        correctAnswers++;
+                    }
+                }
+                
+                document.getElementById('final-score').textContent = `${correctAnswers}/${questions.length}`;
+                
+                const percentage = (correctAnswers / questions.length) * 100;
+                const messageElement = document.getElementById('results-message');
+                const winnerLoserElement = document.getElementById('winner-loser-message');
+                
+                if (correctAnswers >= 40) {
+                    messageElement.textContent = `Excellent! You scored ${percentage.toFixed(1)}%`;
+                    winnerLoserElement.innerHTML = '<div class="winner-message">🎉 Congratulations! You are an English Master! 🏆</div>';
+                    // Sonido de felicitaciones
+                    const winSound = document.getElementById('win-sound');
+                    if (winSound) {
+                        winSound.currentTime = 0;
+                        winSound.play();
+                    }
+                } else {
+                    messageElement.textContent = `You scored ${percentage.toFixed(1)}%. Keep practicing!`;
+                    winnerLoserElement.innerHTML = '<div class="loser-message">📚 Don\'t give up! Practice makes perfect! 💪</div>';
+                }
+                
+            } else {
+                document.getElementById('final-score').textContent = questionsAnswered;
+                document.getElementById('results-message').textContent = `You answered ${questionsAnswered} questions in 60 seconds!`;
+                
+                const winnerLoserElement = document.getElementById('winner-loser-message');
+                if (questionsAnswered >= 20) {
+                    winnerLoserElement.innerHTML = '<div class="winner-message">🚀 Amazing speed! You\'re a quick thinker! ⚡</div>';
+                } else {
+                    winnerLoserElement.innerHTML = '<div class="loser-message">⏱️ Practice your speed! You can do better next time! 🎯</div>';
+                }
+            }
+            
+            // Save score if user is logged in
+            if (currentUser && users[currentUser]) {
+                users[currentUser].scores.push({
+                    mode: gameMode,
+                    score: gameMode === 'level' ? correctAnswers : questionsAnswered,
+                    total: gameMode === 'level' ? questions.length : 'N/A',
+                    date: new Date().toLocaleDateString()
+                });
+            }
+        }
+
+
+        // ASISTENTE DE VOZ MEJORADO
+        let synth = window.speechSynthesis;
+let recognition;
+let recognizing = false;
+
+// --- SOLO RECONOCIMIENTO DE VOZ, NO LECTURA ---
+function startVoiceRecognition() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('Voice recognition not supported in this browser.');
+        return;
+    }
+    recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'es-ES'; // Puedes cambiar a 'en-US' si prefieres inglés
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognizing = true;
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        let transcript = event.results[0][0].transcript.trim().toLowerCase();
+        let matched = false;
+        const opts = questions[currentQuestion].options;
+
+        // Palabras clave para opciones en español e inglés
+        const palabras = [
+            ["uno", "one", "1", "opción uno", "opcion uno", "option one"],
+            ["dos", "two", "2", "opción dos", "opcion dos", "option two"],
+            ["tres", "three", "3", "opción tres", "opcion tres", "option three"],
+            ["cuatro", "four", "4", "opción cuatro", "opcion cuatro", "option four"]
+        ];
+
+        for (let i = 0; i < opts.length; i++) {
+            for (let palabra of palabras[i]) {
+                if (transcript.includes(palabra)) {
+                    selectOption(i);
+                    matched = true;
+                    break;
+                }
+            }
+            if (matched) break;
+        }
+
+        // También permite decir el texto literal de la opción
+        if (!matched) {
+            for (let i = 0; i < opts.length; i++) {
+                if (transcript === opts[i].toLowerCase() || transcript.includes(opts[i].toLowerCase())) {
+                    selectOption(i);
+                    matched = true;
+                    break;
+                }
+            }
+        }
+
+        recognizing = false;
+    };
+    recognition.onerror = function() {
+        recognizing = false;
+    };
+    recognition.onend = function() {
+        recognizing = false;
+    };
+}
+
+// Botón flotante para voz (solo activa reconocimiento)
+const voiceBtn = document.createElement('button');
+voiceBtn.textContent = '🎤 Voz';
+voiceBtn.style.position = 'fixed';
+voiceBtn.style.bottom = '30px';
+voiceBtn.style.right = '30px';
+voiceBtn.style.zIndex = '9999';
+voiceBtn.style.background = 'linear-gradient(90deg,#00ffe7,#ff00cc)';
+voiceBtn.style.color = '#222';
+voiceBtn.style.fontSize = '1.5em';
+voiceBtn.style.padding = '18px 30px';
+voiceBtn.style.borderRadius = '50px';
+voiceBtn.style.border = 'none';
+voiceBtn.style.boxShadow = '0 0 20px #00ffe7,0 0 40px #ff00cc';
+voiceBtn.style.cursor = 'pointer';
+voiceBtn.style.fontFamily = "'Orbitron', Arial, sans-serif";
+voiceBtn.style.transition = 'transform 0.2s';
+voiceBtn.title = 'Responde diciendo: opción uno, dos, tres, cuatro, o el texto de la opción';
+
+voiceBtn.addEventListener('click', function() {
+    startVoiceRecognition();
+    voiceBtn.style.transform = 'scale(1.15)';
+    setTimeout(() => { voiceBtn.style.transform = 'scale(1)'; }, 500);
+});
+
+document.body.appendChild(voiceBtn);
+
+        // Detener cualquier voz al recargar la página
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+        // Función para leer la pregunta y las opciones
+        function speakQuestion() {
+            if (!window.speechSynthesis) return;
+            const question = questions[currentQuestion];
+            if (!question) return;
+            let text = question.question + ". ";
+            question.options.forEach((opt, idx) => {
+                // Puedes cambiar "Option" por "Opción" si prefieres en español
+                text += `Option ${idx + 1}: ${opt}. `;
+            });
+            let utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US'; // Cambia a 'es-ES' si tus preguntas están en español
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Modifica displayQuestion para que lea la pregunta automáticamente
+        const originalDisplayQuestion = displayQuestion;
+        displayQuestion = function() {
+            originalDisplayQuestion.apply(this, arguments);
+            setTimeout(() => {
+                speakQuestion();
+            }, 400);
+        };
+    </script>
+</body>
+</html>
